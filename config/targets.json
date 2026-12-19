@@ -1,0 +1,22 @@
+[
+  {
+    "name": "iOS 27.0.1 - Kernelcache",
+    "type": "Firmware",
+    "path": "./targets/kernelcache",
+    "version": "27.0.1",
+    "arch": "arm64e",
+    "meta": {
+      "component": "kernelcache"
+    }
+  },
+  {
+    "name": "iOS 27.0.1 - SPTM",
+    "type": "Firmware",
+    "path": "./targets/sptm.bin",
+    "version": "27.0.1",
+    "arch": "arm64e",
+    "meta": {
+      "component": "SPTM firmware"
+    }
+  }
+]

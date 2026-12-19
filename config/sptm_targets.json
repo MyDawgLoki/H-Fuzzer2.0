@@ -1,0 +1,80 @@
+{
+  "ios_version": "27.0",
+  "kernel": "xnu-13432.2.10",
+  "sptm_targets": [
+    {
+      "name": "MIE Pmap",
+      "offset": "0x1d87c",
+      "address": 121980,
+      "bounty_stars": 5,
+      "bounty_level": "CRITICAL - PAGE OVERFLOW BUG",
+      "description": "PAGE OVERFLOW BUG in Pmap permission validation. Buffer overflow in verify_pmap_permission() function. Overflow corrupt SPTM state → escape SPTM protection → kernel access",
+      "vulnerability_type": "Buffer Overflow / Integer Overflow in Page Overflow",
+      "impact": "SPTM bypass, arbitrary page table corruption, kernel access",
+      "priority": 1
+    },
+    {
+      "name": "Domain Dispatch",
+      "offset": "0x1f8f4",
+      "address": 130292,
+      "bounty_stars": 5,
+      "bounty_level": "HIGHEST",
+      "description": "Domain Dispatch logic bug - SPTM kernel policy enforcement function. Logic bug in domain dispatch handling",
+      "vulnerability_type": "Logic Bug",
+      "impact": "Kernel-level context access, bypass domain restrictions",
+      "priority": 2
+    },
+    {
+      "name": "Hibernation Memory",
+      "offset": "0x1b7ac",
+      "address": 112556,
+      "bounty_stars": 5,
+      "bounty_level": "HIGHEST",
+      "description": "Hibernation memory management bypass - critical for kernel R/W. Memory allocation/deallocation logic bypass",
+      "vulnerability_type": "Memory Management",
+      "impact": "Bypass memory protection, enable kernel R/W primitive",
+      "priority": 3
+    },
+    {
+      "name": "MIE Region",
+      "offset": "0x2d920",
+      "address": 187680,
+      "bounty_stars": 4,
+      "bounty_level": "HIGH",
+      "description": "Memory Integrity Exemption region integrity - MIE region protection bypass. Related to page boundary checks",
+      "vulnerability_type": "Integrity Check / Page Boundary",
+      "impact": "Modify MIE-protected regions, corrupt protected memory",
+      "priority": 4
+    },
+    {
+      "name": "MTE Validation",
+      "offset": "0x2b028",
+      "address": 176168,
+      "bounty_stars": 4,
+      "bounty_level": "HIGH",
+      "description": "Memory Tagging Extension validation bypass - ARM64e cryptographic pointer validation bypass",
+      "vulnerability_type": "Cryptographic / Pointer Auth",
+      "impact": "Bypass MTE memory tagging, defeat pointer authentication",
+      "priority": 5
+    },
+    {
+      "name": "GMMU TLB",
+      "offset": "0x1c5f8",
+      "address": 115192,
+      "bounty_stars": 4,
+      "bounty_level": "HIGH",
+      "description": "GPU Memory Management Unit TLB management - GPU memory paging and TLB protection",
+      "vulnerability_type": "Cache/TLB Management",
+      "impact": "Bypass GPU memory protection via TLB manipulation",
+      "priority": 6
+    }
+  ],
+  "fuzzing_configuration": {
+    "fuzzer": "AFL++",
+    "mode": "Unicorn ARM64e Emulation",
+    "harness": "SPTM logic harness with Unicorn ARM64e emulation",
+    "seed_corpus": "iOS SPTM logic inputs",
+    "timeout": "60s per input",
+    "memory_limit": "none"
+  }
+}

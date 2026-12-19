@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+credentials.json
+secrets.json
+
+# IDE / OS
+.vscode/
+.idea/
+.claude/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Fuzzer output
+logs/
+crashes/
+results/
+crash_results/
+findings/
+tmp/
+temp/
+*_out/
+*.asan
+*.ubsan
+scripts/fuzzing_campaigns/sptm_afl_harness
+test_seed.bin
+
+# Target firmware (Apple binaries are never committed)
+targets/
+firmware/
+kernelcache_extracted/
+sptm_extracted/
+*.macho
+*.ipsw
+*.im4p
+*.ipa
+*.deb
+scripts/sptm/sptm_ghidra_memory/
+**/ghidra_memory_export/
+*.rep/
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
